@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Product Management</h1>
+    <p>Smart Kirana ERP</p>
+</header>
+
+<main>
+    <h2>Add New Product</h2>
+
+    <form id="productForm">
+
+        <label>Product Name</label>
+        <input type="text" id="name" placeholder="Example: Rice" required>
+
+        <label>Company Name</label>
+        <input type="text" id="company" placeholder="Example: India Gate">
+
+        <label>Category</label>
+        <input type="text" id="category" placeholder="Example: Grocery">
+
+        <label>Purchase Price</label>
+        <input type="number" id="purchase" step="0.01" required>
+
+        <label>Retail Price</label>
+        <input type="number" id="retail" step="0.01" required>
+
+        <label>Wholesale Price</label>
+        <input type="number" id="wholesale" step="0.01" required>
+
+        <label>GST Rate (%)</label>
+        <input type="number" id="gst" step="0.01" value="0">
+
+        <label>Stock Quantity</label>
+        <input type="number" id="stock" step="0.01" required>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <h2>Product List</h2>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Purchase</th>
+                <th>Retail</th>
+                <th>Wholesale</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+
+        <tbody id="productList"></tbody>
+    </table>
+
+    <p><a href="index.html">Back to Dashboard</a></p>
+
+</main>
+
+<script src="products.js"></script>
+
+</body>
+</html>
