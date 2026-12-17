@@ -1,15 +1,40 @@
 
+document.addEventListener("DOMContentLoaded", function () {
 
-// Select all navigation buttons
-const buttons = document.querySelectorAll("nav button");
+    const pageContent = document.getElementById("pageContent");
 
-// Add click action to every button
-buttons.forEach(function(button) {
+    window.showPage = function (page) {
 
-    button.addEventListener("click", function() {
+        const pages = {
+            dashboard: `
+                <h2>Dashboard</h2>
+                <p>Welcome to Smart Kirana ERP!</p>
+                <p>Manage your wholesale and retail shop here.</p>
+            `,
+            billing: `
+                <h2>Billing</h2>
+                <p>Billing module coming soon.</p>
+            `,
+            purchases: `
+                <h2>Purchases</h2>
+                <p>Purchase management coming soon.</p>
+            `,
+            customers: `
+                <h2>Customers</h2>
+                <p>Customer management coming soon.</p>
+            `,
+            reports: `
+                <h2>Reports</h2>
+                <p>Business reports coming soon.</p>
+            `
+        };
 
-        alert("You clicked: " + button.innerText);
+        pageContent.innerHTML =
+            pages[page] || "<h2>Page not found</h2>";
+    };
 
-    });
+    // Open dashboard when website starts
+    showPage("dashboard");
 
 });
+
