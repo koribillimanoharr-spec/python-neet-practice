@@ -1,526 +1,371 @@
+const API_URL = "/api/products";
 
-// =====================================
-// 1. SHOP INFORMATION
-// =====================================
+let allProducts = [];
 
-let shopName = "Smart Kirana Store";
+const byId = (id) => document.getElementById(id);
 
-let categories = [
-    {
-        name: "Snacks Items",
-        icon: "🍟",
-        subcategories: ["Chips", "Biscuits", "Chocolates", "Namkeen"]
-    },
-    {
-        name: "Personal Care",
-        icon: "🧴",
-        subcategories: ["Soaps", "Shampoo", "Toothpaste", "Creams"]
-    },
-    {
-        name: "Home Care",
-        icon: "🧹",
-        subcategories: ["Detergents", "Dishwash", "Floor Cleaners"]
-    },
-    {
-        name: "Grocery Items",
-        icon: "🌾",
-        subcategories: ["Rice", "Pulses", "Cooking Oil", "Spices", "Flour"]
-    },
-    {
-        name: "Beverages",
-        icon: "🥤",
-        subcategories: ["Soft Drinks", "Juices", "Water", "Tea", "Coffee"]
-    }
-];
+const rupees = (value) => {
 
-// All added products will be stored here temporarily.
-let products = [];
+    return "₹" + Number(value || 0).toFixed(2);
 
-// Currently selected category and subcategory.
-let selectedCategory = "";
-let selectedSubcategory = "";
+};
 
+function safeText(value) {
 
-// =====================================
-// 2. GET HTML ELEMENTS
-// =====================================
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
 
-const categorySection = document.getElementById("categorySection");
-const subcategorySection = document.getElementById("subcategorySection");
-const productSection = document.getElementById("productSection");
-const productFormSection = document.getElementById("productFormSection");
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
 
-const categoryList = document.getElementById("categoryList");
-const subcategoryList = document.getElementById("subcategoryList");
-const productList = document.getElementById("productList");
+    })[char]);
 
-const productForm = document.getElementById("productForm");
-const breadcrumb = document.getElementById("breadcrumb");
+}
 
+// API request function
 
-// =====================================
-// 3. CREATE SHOP HEADER AND SEARCH
-// =====================================
+async function request(url, options = {}) {
 
-const shopHeader = document.createElement("div");
+    const response = await fetch(url, {
 
-shopHeader.innerHTML = `
-    <h1 id="shopTitle"></h1>
+        headers: {
+            "Content-Type": "application/json"
+        },
 
-    <button id="editShopName">✏️ Change Shop Name</button>
+        ...options
 
-    <input
-        type="search"
-        id="productSearch"
-        placeholder="🔍 Search products or brands..."
-    >
-`;
+    });
 
-categorySection.prepend(shopHeader);
+    const data = await response.json().catch(() => ({}));
 
-document.getElementById("shopTitle").innerText = shopName;
+    if (!response.ok) {
 
+        throw new Error(
+            data.detail || "Something went wrong"
+        );
 
-// Change shop name
-document.getElementById("editShopName").addEventListener("click", function() {
-
-    const newName = prompt("Enter your shop name:", shopName);
-
-    if (newName && newName.trim() !== "") {
-        shopName = newName.trim();
-        document.getElementById("shopTitle").innerText = shopName;
     }
 
-});
+    return data;
 
+}
 
-// =====================================
-// 4. DISPLAY MAIN CATEGORIES
-// =====================================
+// Get all products
 
-function showCategories() {
+async function loadProducts() {
 
-    categorySection.hidden = false;
-    subcategorySection.hidden = true;
-    productSection.hidden = true;
-    productFormSection.hidden = true;
+    try {
 
-    breadcrumb.innerText = "Home / Products";
+        allProducts = await request(API_URL);
 
-    categoryList.innerHTML = "";
+        renderProducts();
 
-    categories.forEach(function(category, index) {
+    } catch (error) {
 
-        const card = document.createElement("div");
+        byId("productsTable").innerHTML = `
 
-        card.className = "card category-card";
+            <tr>
+                <td colspan="7">
+                    ${safeText(error.message)}
+                </td>
+            </tr>
 
-        card.innerHTML = `
-            <h2>${category.icon}</h2>
-            <h3>${category.name}</h3>
-            <p>${category.subcategories.length} subcategories</p>
         `;
 
-        card.addEventListener("click", function() {
-            openCategory(index);
-        });
-
-        categoryList.appendChild(card);
-
-    });
-
-    // Add another category button
-    const addCard = document.createElement("div");
-
-    addCard.className = "card category-card";
-
-    addCard.innerHTML = `
-        <h2>➕</h2>
-        <h3>Add Another Category</h3>
-        <p>Create your own category</p>
-    `;
-
-    addCard.addEventListener("click", addCategory);
-
-    categoryList.appendChild(addCard);
+    }
 
 }
 
+// Display products in table
 
-// =====================================
-// 5. ADD A NEW CATEGORY
-// =====================================
+function renderProducts() {
 
-function addCategory() {
+    const search = byId("searchInput").value
+        .trim()
+        .toLowerCase();
 
-    const name = prompt("Enter new category name:");
+    const filtered = allProducts.filter(product =>
 
-    if (!name || name.trim() === "") {
-        return;
-    }
+        product.name.toLowerCase().includes(search) ||
 
-    const exists = categories.some(function(category) {
-        return category.name.toLowerCase() === name.trim().toLowerCase();
-    });
+        (product.company || "").toLowerCase().includes(search)
 
-    if (exists) {
-        alert("This category already exists!");
-        return;
-    }
+    );
 
-    categories.push({
-        name: name.trim(),
-        icon: "📁",
-        subcategories: ["General"]
-    });
+    if (filtered.length === 0) {
 
-    showCategories();
+        byId("productsTable").innerHTML = `
 
-}
+            <tr>
+                <td colspan="7">
+                    No products found.
+                </td>
+            </tr>
 
-
-// =====================================
-// 6. OPEN SELECTED CATEGORY
-// =====================================
-
-function openCategory(index) {
-
-    selectedCategory = categories[index].name;
-
-    categorySection.hidden = true;
-    subcategorySection.hidden = false;
-    productSection.hidden = true;
-    productFormSection.hidden = true;
-
-    document.getElementById("subcategoryTitle").innerText =
-        selectedCategory;
-
-    breadcrumb.innerText = "Home / Products / " + selectedCategory;
-
-    subcategoryList.innerHTML = "";
-
-    categories[index].subcategories.forEach(function(subcategory) {
-
-        const card = document.createElement("div");
-
-        card.className = "card category-card";
-
-        card.innerHTML = `
-            <h2>📁</h2>
-            <h3>${subcategory}</h3>
-            <p>Open subcategory</p>
         `;
 
-        card.addEventListener("click", function() {
-            openSubcategory(subcategory);
-        });
-
-        subcategoryList.appendChild(card);
-
-    });
-
-    // Add another subcategory
-    const addCard = document.createElement("div");
-
-    addCard.className = "card category-card";
-
-    addCard.innerHTML = `
-        <h2>➕</h2>
-        <h3>Add Subcategory</h3>
-    `;
-
-    addCard.addEventListener("click", addSubcategory);
-
-    subcategoryList.appendChild(addCard);
-
-}
-
-
-// =====================================
-// 7. ADD A NEW SUBCATEGORY
-// =====================================
-
-function addSubcategory() {
-
-    const name = prompt("Enter subcategory name:");
-
-    if (!name || name.trim() === "") {
         return;
-    }
-
-    const category = categories.find(function(item) {
-        return item.name === selectedCategory;
-    });
-
-    const exists = category.subcategories.some(function(item) {
-        return item.toLowerCase() === name.trim().toLowerCase();
-    });
-
-    if (exists) {
-        alert("Subcategory already exists!");
-        return;
-    }
-
-    category.subcategories.push(name.trim());
-
-    const index = categories.findIndex(function(item) {
-        return item.name === selectedCategory;
-    });
-
-    openCategory(index);
-
-}
-
-
-// =====================================
-// 8. OPEN PRODUCT LIST
-// =====================================
-
-function openSubcategory(subcategory) {
-
-    selectedSubcategory = subcategory;
-
-    categorySection.hidden = true;
-    subcategorySection.hidden = true;
-    productSection.hidden = false;
-    productFormSection.hidden = true;
-
-    document.getElementById("productTitle").innerText =
-        selectedSubcategory;
-
-    breadcrumb.innerText =
-        "Home / Products / " + selectedCategory + " / " + selectedSubcategory;
-
-    displayProducts();
-
-}
-
-
-// =====================================
-// 9. DISPLAY PRODUCTS
-// =====================================
-
-function displayProducts() {
-
-    productList.innerHTML = "";
-
-    const filteredProducts = products.filter(function(product) {
-
-        return product.category === selectedCategory &&
-               product.subcategory === selectedSubcategory;
-
-    });
-
-    filteredProducts.forEach(function(product) {
-
-        const row = productList.insertRow();
-
-        row.insertCell(0).innerText = product.name;
-        row.insertCell(1).innerText = product.company;
-        row.insertCell(2).innerText = "₹" + product.purchase;
-        row.insertCell(3).innerText = "₹" + product.retail;
-        row.insertCell(4).innerText = "₹" + product.wholesale;
-        row.insertCell(5).innerText = product.gst + "%";
-        row.insertCell(6).innerText = product.stock;
-
-    });
-
-    if (filteredProducts.length === 0) {
-
-        const row = productList.insertRow();
-        const cell = row.insertCell(0);
-
-        cell.colSpan = 7;
-        cell.innerText = "No products added yet.";
 
     }
 
+    byId("productsTable").innerHTML = filtered.map(product => `
+
+        <tr>
+
+            <td>
+
+                <strong>${safeText(product.name)}</strong>
+
+                <br>
+
+                <small>${safeText(product.category)}</small>
+
+            </td>
+
+            <td>
+                ${safeText(product.company || "—")}
+            </td>
+
+            <td>
+                ${rupees(product.purchase_price)}
+            </td>
+
+            <td>
+                ${rupees(product.retail_price)}
+            </td>
+
+            <td>
+                ${rupees(product.wholesale_price)}
+            </td>
+
+            <td>
+                ${product.stock} ${safeText(product.unit)}
+            </td>
+
+            <td class="action-cell">
+
+                <button
+                    class="mini-button"
+                    onclick="editProduct(${product.id})"
+                >
+                    Edit
+                </button>
+
+                <button
+                    class="mini-button delete-button"
+                    onclick="deleteProduct(${product.id})"
+                >
+                    Delete
+                </button>
+
+            </td>
+
+        </tr>
+
+    `).join("");
+
 }
 
+// Collect product form data
 
-// =====================================
-// 10. OPEN ADD PRODUCT FORM
-// =====================================
+function getFormData() {
 
-function showProductForm() {
+    return {
 
-    productSection.hidden = true;
-    productFormSection.hidden = false;
+        name: byId("name").value.trim(),
 
-    breadcrumb.innerText =
-        "Home / Products / " + selectedCategory + " / " +
-        selectedSubcategory + " / Add Product";
+        company: byId("company").value.trim(),
 
-}
+        category: byId("category").value.trim() || "General",
 
+        unit: byId("unit").value,
 
-// =====================================
-// 11. SAVE PRODUCT IN TEMPORARY MEMORY
-// =====================================
+        purchase_price: Number(byId("purchasePrice").value),
 
-productForm.addEventListener("submit", function(event) {
+        retail_price: Number(byId("retailPrice").value),
 
-    event.preventDefault();
+        wholesale_price: Number(byId("wholesalePrice").value),
 
-    const product = {
+        stock: Number(byId("stock").value),
 
-        name: document.getElementById("name").value.trim(),
+        low_stock_limit: Number(byId("lowStockLimit").value),
 
-        company: document.getElementById("company").value.trim(),
-
-        category: selectedCategory,
-
-        subcategory: selectedSubcategory,
-
-        purchase: Number(document.getElementById("purchase").value),
-
-        retail: Number(document.getElementById("retail").value),
-
-        wholesale: Number(document.getElementById("wholesale").value),
-
-        gst: Number(document.getElementById("gst").value),
-
-        stock: Number(document.getElementById("stock").value)
+        gst_percent: Number(byId("gstPercent").value)
 
     };
 
-    products.push(product);
+}
 
-    alert("Product added successfully!");
+// Reset product form
 
-    productForm.reset();
+function resetForm() {
 
-    showProducts();
+    byId("productForm").reset();
 
-});
+    byId("productId").value = "";
 
+    byId("category").value = "General";
 
-// =====================================
-// 12. NAVIGATION BACK BUTTONS
-// =====================================
+    byId("purchasePrice").value = "0";
 
-function showProducts() {
+    byId("retailPrice").value = "0";
 
-    productFormSection.hidden = true;
-    productSection.hidden = false;
+    byId("wholesalePrice").value = "0";
 
-    displayProducts();
+    byId("stock").value = "0";
+
+    byId("lowStockLimit").value = "5";
+
+    byId("gstPercent").value = "0";
+
+    byId("formHeading").textContent = "Add New Product";
+
+    byId("saveButton").textContent = "Save Product";
 
 }
 
-function showSubcategories() {
+// Add or update product
 
-    productSection.hidden = true;
-    subcategorySection.hidden = false;
+byId("productForm").addEventListener("submit", async function(event) {
 
-    openCategory(
-        categories.findIndex(function(category) {
-            return category.name === selectedCategory;
-        })
-    );
+    event.preventDefault();
 
-}
+    const id = byId("productId").value;
 
-function showCategoriesBack() {
-    showCategories();
-}
+    const url = id
+        ? `${API_URL}/${id}`
+        : API_URL;
 
-// HTML calls this function from its Back button.
-function showCategories() {
-    categorySection.hidden = false;
-    subcategorySection.hidden = true;
-    productSection.hidden = true;
-    productFormSection.hidden = true;
+    const method = id
+        ? "PUT"
+        : "POST";
 
-    breadcrumb.innerText = "Home / Products";
+    try {
 
-    renderCategories();
-}
+        await request(url, {
 
+            method: method,
 
-// =====================================
-// 13. SEARCH PRODUCTS
-// =====================================
+            body: JSON.stringify(getFormData())
 
-document.getElementById("productSearch").addEventListener("input", function() {
-
-    const searchText = this.value.toLowerCase();
-
-    const results = products.filter(function(product) {
-
-        return product.name.toLowerCase().includes(searchText) ||
-               product.company.toLowerCase().includes(searchText);
-
-    });
-
-    if (searchText === "") {
-        showCategories();
-        return;
-    }
-
-    categorySection.hidden = true;
-    subcategorySection.hidden = true;
-    productFormSection.hidden = true;
-    productSection.hidden = false;
-
-    document.getElementById("productTitle").innerText =
-        "Search Results";
-
-    productList.innerHTML = "";
-
-    results.forEach(function(product) {
-
-        const row = productList.insertRow();
-
-        row.insertCell(0).innerText = product.name;
-        row.insertCell(1).innerText = product.company;
-        row.insertCell(2).innerText = "₹" + product.purchase;
-        row.insertCell(3).innerText = "₹" + product.retail;
-        row.insertCell(4).innerText = "₹" + product.wholesale;
-        row.insertCell(5).innerText = product.gst + "%";
-        row.insertCell(6).innerText = product.stock;
-
-    });
-
-});
-
-
-// =====================================
-// 14. START PRODUCTS PAGE
-// =====================================
-
-function renderCategories() {
-    categoryList.innerHTML = "";
-
-    categories.forEach(function(category, index) {
-
-        const card = document.createElement("div");
-        card.className = "card category-card";
-
-        card.innerHTML = `
-            <h2>${category.icon}</h2>
-            <h3>${category.name}</h3>
-            <p>${category.subcategories.length} subcategories</p>
-        `;
-
-        card.addEventListener("click", function() {
-            openCategory(index);
         });
 
-        categoryList.appendChild(card);
+        byId("formMessage").textContent = id
+            ? "Product updated successfully."
+            : "Product added successfully.";
+
+        byId("formMessage").className =
+            "message success-message";
+
+        resetForm();
+
+        await loadProducts();
+
+    } catch (error) {
+
+        byId("formMessage").textContent =
+            error.message;
+
+        byId("formMessage").className =
+            "message error-message";
+
+    }
+
+});
+
+// Edit product
+
+window.editProduct = function(id) {
+
+    const product = allProducts.find(
+        item => item.id === id
+    );
+
+    if (!product) return;
+
+    byId("productId").value = product.id;
+
+    byId("name").value = product.name;
+
+    byId("company").value = product.company || "";
+
+    byId("category").value = product.category || "General";
+
+    byId("unit").value = product.unit || "pcs";
+
+    byId("purchasePrice").value = product.purchase_price;
+
+    byId("retailPrice").value = product.retail_price;
+
+    byId("wholesalePrice").value = product.wholesale_price;
+
+    byId("stock").value = product.stock;
+
+    byId("lowStockLimit").value = product.low_stock_limit;
+
+    byId("gstPercent").value = product.gst_percent;
+
+    byId("formHeading").textContent = "Edit Product";
+
+    byId("saveButton").textContent = "Update Product";
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
 
     });
 
-    const addCard = document.createElement("div");
-    addCard.className = "card category-card";
+};
 
-    addCard.innerHTML = `
-        <h2>➕</h2>
-        <h3>Add Another Category</h3>
-    `;
+// Delete product
 
-    addCard.addEventListener("click", addCategory);
-    categoryList.appendChild(addCard);
-}
+window.deleteProduct = async function(id) {
 
-showCategories();
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this product?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+
+        await request(`${API_URL}/${id}`, {
+
+            method: "DELETE"
+
+        });
+
+        byId("formMessage").textContent =
+            "Product deleted successfully.";
+
+        byId("formMessage").className =
+            "message success-message";
+
+        await loadProducts();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+};
+
+// Cancel edit
+
+byId("cancelEdit").addEventListener("click", resetForm);
+
+// Search products
+
+byId("searchInput").addEventListener(
+    "input",
+    renderProducts
+);
+
+// Initial loading
+
+loadProducts();

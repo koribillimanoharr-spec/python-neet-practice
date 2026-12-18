@@ -1,8 +1,6 @@
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# SQLite database file
 DATABASE_URL = "sqlite:///./kirana.db"
 
 engine = create_engine(
@@ -19,9 +17,9 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
-# Database connection for each API request
 def get_db():
     db = SessionLocal()
+
     try:
         yield db
     finally:

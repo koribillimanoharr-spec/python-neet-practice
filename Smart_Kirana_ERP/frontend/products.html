@@ -1,157 +1,318 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Smart Kirana Store</title>
+    <title>Product Management | Smart Kirana ERP</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/static/style.css">
+
 </head>
 
 <body>
 
-    <!-- SHOP HEADER -->
+    <aside class="sidebar">
 
-    <header class="shop-header">
+        <div class="brand">
 
-        <div>
-            <h1 id="shopTitle">Smart Kirana Store</h1>
-            <p>Wholesale & Retail Shopping</p>
+            <div class="brand-mark">SK</div>
+
+            <div>
+                <strong>Smart Kirana</strong>
+                <small>WHOLESALE & RETAIL ERP</small>
+            </div>
+
         </div>
 
-        <button id="editShopName">
-            ✏️ Edit Shop Name
-        </button>
+        <nav>
 
-    </header>
+            <a class="nav-link" href="/">
+                ▦ <span>Dashboard</span>
+            </a>
 
+            <a class="nav-link active" href="/products-page">
+                ▤ <span>Products</span>
+            </a>
 
-    <main class="content">
+        </nav>
 
-        <!-- SEARCH BAR -->
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            System online
+        </div>
 
-        <input
-            type="search"
-            id="productSearch"
-            placeholder="🔍 Search products, brands..."
-        >
+    </aside>
 
+    <main class="main-content">
 
-        <!-- CATEGORY SECTION -->
+        <header class="topbar">
 
-        <section id="categorySection">
+            <div>
 
-            <h2>Explore Categories</h2>
+                <h1>Product Management</h1>
 
-            <p>Select your shopping category</p>
+                <p>
+                    Manage wholesale and retail products.
+                </p>
 
-            <div class="cards" id="categoryList"></div>
+            </div>
 
-        </section>
+            <div class="topbar-right">
 
+                <a class="button button-secondary" href="/">
+                    ← Dashboard
+                </a>
 
-        <!-- SUBCATEGORY SECTION -->
+            </div>
 
-        <section id="subcategorySection" hidden>
+        </header>
 
-            <button onclick="showCategories()">
-                ← Back to Categories
-            </button>
+        <section class="panel">
 
-            <h2 id="subcategoryTitle"></h2>
+            <div class="panel-heading">
 
-            <div class="cards" id="subcategoryList"></div>
+                <div>
 
-        </section>
+                    <h2 id="formHeading">Add New Product</h2>
 
+                    <p>
+                        Enter product details and prices.
+                    </p>
 
-        <!-- PRODUCT SECTION -->
+                </div>
 
-        <section id="productSection" hidden>
+            </div>
 
-            <button onclick="showSubcategories()">
-                ← Back
-            </button>
+            <form id="productForm" class="product-form">
 
-            <h2 id="productTitle">Products</h2>
+                <input type="hidden" id="productId">
 
-            <button onclick="showProductForm()">
-                + Add New Product
-            </button>
+                <label>
+                    Product Name
 
-            <table>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Example: Rice 25kg"
+                        required
+                    >
 
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Company</th>
-                        <th>Purchase</th>
-                        <th>Retail</th>
-                        <th>Wholesale</th>
-                        <th>GST</th>
-                        <th>Stock</th>
-                    </tr>
-                </thead>
+                </label>
 
-                <tbody id="productList"></tbody>
+                <label>
+                    Company / Brand
 
-            </table>
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Company name"
+                    >
 
-        </section>
+                </label>
 
+                <label>
+                    Category
 
-        <!-- ADD PRODUCT FORM -->
+                    <input
+                        type="text"
+                        id="category"
+                        value="General"
+                    >
 
-        <section id="productFormSection" hidden>
+                </label>
 
-            <button onclick="showProducts()">
-                ← Back to Products
-            </button>
+                <label>
+                    Unit
 
-            <h2>Add New Product</h2>
+                    <select id="unit">
 
-            <form id="productForm">
+                        <option value="pcs">Pieces</option>
+                        <option value="kg">Kg</option>
+                        <option value="g">Grams</option>
+                        <option value="litre">Litre</option>
+                        <option value="packet">Packet</option>
+                        <option value="box">Box</option>
+                        <option value="bag">Bag</option>
 
-                <label>Product Name</label>
-                <input type="text" id="name" placeholder="Example: India Gate Rice" required>
+                    </select>
 
-                <label>Company Name</label>
-                <input type="text" id="company" placeholder="Example: India Gate">
+                </label>
 
-                <label>Purchase Price</label>
-                <input type="number" id="purchase" min="0" step="0.01" required>
+                <label>
+                    Purchase Price (₹)
 
-                <label>Retail Price</label>
-                <input type="number" id="retail" min="0" step="0.01" required>
+                    <input
+                        type="number"
+                        id="purchasePrice"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
 
-                <label>Wholesale Price</label>
-                <input type="number" id="wholesale" min="0" step="0.01" required>
+                </label>
 
-                <label>GST Rate (%)</label>
-                <input type="number" id="gst" min="0" step="0.01" value="0">
+                <label>
+                    Retail Price (₹)
 
-                <label>Stock Quantity</label>
-                <input type="number" id="stock" min="0" step="0.01" required>
+                    <input
+                        type="number"
+                        id="retailPrice"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
 
-                <button type="submit">Save Product</button>
+                </label>
+
+                <label>
+                    Wholesale Price (₹)
+
+                    <input
+                        type="number"
+                        id="wholesalePrice"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+
+                </label>
+
+                <label>
+                    Opening Stock
+
+                    <input
+                        type="number"
+                        id="stock"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+
+                </label>
+
+                <label>
+                    Low Stock Alert
+
+                    <input
+                        type="number"
+                        id="lowStockLimit"
+                        min="0"
+                        step="0.01"
+                        value="5"
+                    >
+
+                </label>
+
+                <label>
+                    GST Percentage
+
+                    <input
+                        type="number"
+                        id="gstPercent"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        value="0"
+                    >
+
+                </label>
+
+                <div class="form-buttons">
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                        id="saveButton"
+                    >
+                        Save Product
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-secondary"
+                        id="cancelEdit"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
 
             </form>
 
+            <p id="formMessage" class="message"></p>
+
         </section>
 
-        <p>
-            <a href="index.html">← Back to Dashboard</a>
-        </p>
+        <section class="panel">
+
+            <div class="panel-heading responsive-heading">
+
+                <div>
+
+                    <h2>Products List</h2>
+
+                    <p>
+                        Search, edit and delete products.
+                    </p>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search products..."
+                >
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Product</th>
+                            <th>Company</th>
+                            <th>Purchase</th>
+                            <th>Retail</th>
+                            <th>Wholesale</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="productsTable">
+
+                        <tr>
+                            <td colspan="7">
+                                Loading products...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
 
     </main>
 
-
-    <!-- JAVASCRIPT -->
-
-    <script src="product.js"></script>
+    <script src="/static/products.js"></script>
 
 </body>
 

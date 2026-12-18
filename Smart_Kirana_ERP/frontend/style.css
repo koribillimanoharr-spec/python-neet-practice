@@ -1,344 +1,486 @@
-
-/* =====================================
-   1. GLOBAL SETTINGS
-===================================== */
+:root {
+    --navy: #142b49;
+    --blue: #2563eb;
+    --page: #f4f7fb;
+    --text: #1c2c42;
+    --muted: #7c8ba0;
+    --border: #e6ecf3;
+}
 
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
     font-family: Arial, sans-serif;
-    background: #f4f7f5;
-    color: #26352d;
 }
 
+/* SIDEBAR */
 
-/* =====================================
-   2. HEADER
-===================================== */
-
-header {
-    background: #173d32;
+.sidebar {
+    width: 245px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: var(--navy);
     color: white;
-    padding: 22px;
-    text-align: left;
-}
-
-header h1 {
-    font-size: 25px;
-    margin-bottom: 5px;
-}
-
-header p {
-    color: #d5e8dc;
-    font-size: 14px;
-}
-
-
-/* =====================================
-   3. MAIN CONTENT
-===================================== */
-
-main,
-.content {
-    padding: 25px;
-    max-width: 1400px;
-    margin: auto;
-}
-
-h2 {
-    margin-bottom: 15px;
-}
-
-p {
-    line-height: 1.5;
-}
-
-
-/* =====================================
-   4. NAVIGATION
-===================================== */
-
-nav {
-    background: white;
-    padding: 15px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-button {
-    padding: 12px 18px;
-    border: none;
-    background: #173d32;
-    color: white;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: 0.2s;
-    font-size: 14px;
-}
-
-button:hover {
-    background: #267454;
-    transform: translateY(-2px);
-}
-
-
-/* =====================================
-   5. DASHBOARD CARDS
-===================================== */
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(180px, 1fr)
-    );
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    transition: 0.2s;
-}
-
-.card p {
-    font-size: 16px;
-    font-weight: bold;
-    color: #267454;
-}
-
-
-/* =====================================
-   6. PRODUCT CATEGORY CARDS
-===================================== */
-
-.category-card {
-    cursor: pointer;
-    text-align: center;
-    border: 1px solid #edf0ed;
-    min-height: 145px;
+    padding: 25px 16px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+}
+
+.brand {
+    display: flex;
     align-items: center;
+    gap: 11px;
+    padding: 0 7px 35px;
 }
 
-.category-card:hover {
-    transform: translateY(-5px);
-    border: 1px solid #267454;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
-}
-
-.category-card h2 {
-    font-size: 38px;
-    margin-bottom: 12px;
-}
-
-.category-card h3 {
-    color: #173d32;
-    margin-bottom: 8px;
-}
-
-.category-card p {
-    font-size: 13px;
-    font-weight: normal;
-    color: #78857d;
-}
-
-
-/* =====================================
-   7. SHOP NAME
-===================================== */
-
-#shopTitle {
-    font-size: 28px;
-    color: #173d32;
-    margin-bottom: 12px;
-}
-
-#editShopName {
-    margin-bottom: 12px;
-}
-
-
-/* =====================================
-   8. SEARCH BAR
-===================================== */
-
-#productSearch {
-    width: 100%;
-    max-width: 650px;
-    padding: 15px;
-    border: 1px solid #dce3de;
-    border-radius: 12px;
-    outline: none;
-    background: white;
-    font-size: 15px;
-    margin: 15px 0 25px;
-}
-
-#productSearch:focus {
-    border-color: #267454;
-    box-shadow: 0 0 5px rgba(38,116,84,0.2);
-}
-
-
-/* =====================================
-   9. PRODUCT FORM
-===================================== */
-
-form {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-    max-width: 650px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-}
-
-form label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 7px;
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #3475ee;
+    display: grid;
+    place-items: center;
     font-weight: bold;
-    font-size: 14px;
 }
 
-form input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #dce3de;
-    border-radius: 7px;
-    font-size: 14px;
+.brand strong {
+    display: block;
+    font-size: 16px;
 }
 
-form input:focus {
-    outline: none;
-    border-color: #267454;
+.brand small {
+    display: block;
+    color: #a9bad0;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 5px;
 }
 
-form button {
-    margin-top: 20px;
-    background: #16834a;
-    width: 100%;
+.sidebar nav {
+    display: grid;
+    gap: 7px;
 }
 
-
-/* =====================================
-   10. PRODUCT TABLE
-===================================== */
-
-table {
-    width: 100%;
-    background: white;
-    border-collapse: collapse;
-    margin-top: 20px;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-th, td {
+.nav-link {
+    color: #bdcadd;
+    text-decoration: none;
     padding: 13px;
-    text-align: left;
-    border-bottom: 1px solid #edf0ed;
-}
-
-th {
-    background: #173d32;
-    color: white;
-    font-size: 13px;
-}
-
-td {
+    border-radius: 8px;
     font-size: 14px;
 }
 
+.nav-link span {
+    margin-left: 10px;
+}
 
-/* =====================================
-   11. BREADCRUMB
-===================================== */
+.nav-link.active,
+.nav-link:hover {
+    background: #244366;
+    color: white;
+}
 
-#breadcrumb {
-    color: #718078;
-    font-size: 13px;
+.sidebar-footer {
+    margin-top: auto;
+    color: #b5c5d8;
+    font-size: 12px;
+    padding: 12px 5px;
+}
+
+.online-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #3bd39b;
+    margin-right: 8px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 245px;
+    padding: 0 32px 45px;
+    max-width: 1600px;
+}
+
+.topbar {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 26px;
+}
+
+.topbar h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+}
+
+.topbar p,
+.panel-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e4edff;
+    color: #245ac4;
+    font-weight: bold;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    background: linear-gradient(110deg, #173b68, #2868ac);
+    border-radius: 14px;
+    padding: 27px 30px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     margin-bottom: 20px;
 }
 
+.eyebrow {
+    color: #c3d9f7;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
 
-/* =====================================
-   12. LINKS
-===================================== */
+.welcome-banner h2 {
+    margin: 9px 0;
+    font-size: 23px;
+}
 
-a {
-    color: #267454;
+.welcome-banner p {
+    margin: 0;
+    color: #d3e1f3;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.button {
+    display: inline-block;
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
     text-decoration: none;
 }
 
-a:hover {
-    text-decoration: underline;
+.button-light {
+    color: #1c56aa;
+    background: white;
 }
 
-
-/* =====================================
-   13. HIDDEN SECTIONS
-===================================== */
-
-[hidden] {
-    display: none !important;
+.button-primary {
+    color: white;
+    background: var(--blue);
 }
 
+.button-secondary {
+    color: #34445a;
+    background: #edf2f8;
+}
 
-/* =====================================
-   14. MOBILE RESPONSIVE DESIGN
-===================================== */
+/* DASHBOARD CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card,
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.stat-card {
+    padding: 19px;
+}
+
+.stat-card span,
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 27px;
+    margin: 12px 0 6px;
+}
+
+.stat-card small {
+    font-size: 10px;
+}
+
+/* PANELS */
+
+.panel {
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.panel-heading h2 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.text-link {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    padding: 12px;
+    background: #f7f9fc;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 13px 12px;
+    border-top: 1px solid #edf1f5;
+    font-size: 12px;
+}
+
+td small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.status-warning {
+    color: #b97918;
+    background: #fff4df;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* PRODUCT FORM */
+
+.product-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.product-form label {
+    display: grid;
+    gap: 7px;
+    color: #63738a;
+    font-size: 11px;
+}
+
+.product-form input,
+.product-form select,
+.search-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dfe6ef;
+    border-radius: 7px;
+    font-size: 12px;
+    color: var(--text);
+    background: white;
+    outline: none;
+}
+
+.product-form input:focus,
+.product-form select:focus,
+.search-input:focus {
+    border-color: #7ca3f5;
+}
+
+.form-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 9px;
+}
+
+.search-input {
+    max-width: 260px;
+}
+
+/* ACTION BUTTONS */
+
+.action-cell {
+    display: flex;
+    gap: 6px;
+}
+
+.mini-button {
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.delete-button {
+    color: #c43e3e;
+}
+
+/* FORM MESSAGES */
+
+.message {
+    min-height: 16px;
+    margin: 10px 0 0;
+    font-size: 12px;
+}
+
+.success-message {
+    color: #13865e;
+}
+
+.error-message {
+    color: #c43e3e;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .product-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+/* MOBILE */
 
 @media (max-width: 650px) {
 
-    header {
-        padding: 18px;
+    .sidebar {
+        width: 100%;
+        position: static;
+        min-height: auto;
+        padding: 13px;
     }
 
-    main,
-    .content {
-        padding: 15px;
-    }
-
-    .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .card {
-        padding: 15px;
-    }
-
-    .category-card {
-        min-height: 125px;
-    }
-
-    .category-card h2 {
-        font-size: 30px;
-    }
-
-    table {
+    body {
         display: block;
-        overflow-x: auto;
-        white-space: nowrap;
     }
 
-    form {
-        padding: 18px;
+    .brand {
+        padding: 0 5px 12px;
     }
 
-    #shopTitle {
-        font-size: 23px;
+    .sidebar nav {
+        display: flex;
     }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 12px 30px;
+    }
+
+    .topbar {
+        min-height: 75px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .welcome-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 20px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .product-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .panel {
+        padding: 13px;
+    }
+
+    .responsive-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-input {
+        max-width: none;
+    }
+
 }

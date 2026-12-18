@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,47 +17,46 @@
         <p>Wholesale & Retail Management</p>
     </header>
 
-    <div class="layout">
+    <nav>
+        <button>Dashboard</button>
+        <button onclick="window.location.href='products.html'">
+    Products
+</button>
+        <button>Billing</button>
+        <button>Purchases</button>
+        <button>Customers</button>
+        <button>Reports</button>
+    </nav>
 
-        <!-- LEFT SIDE NAVIGATION -->
-        <nav class="sidebar">
+    <main>
+        <h2>Dashboard</h2>
 
-            <button onclick="showPage('dashboard')">
-                Dashboard
-            </button>
+        <div class="cards">
 
-            <button onclick="window.location.href='products.html'">
-                Products
-            </button>
+            <div class="card">
+                <h3>Total Products</h3>
+                <p>0</p>
+            </div>
 
-            <button onclick="showPage('billing')">
-                Billing
-            </button>
+            <div class="card">
+                <h3>Today's Sales</h3>
+                <p>₹0</p>
+            </div>
 
-            <button onclick="showPage('purchases')">
-                Purchases
-            </button>
+            <div class="card">
+                <h3>Customers</h3>
+                <p>0</p>
+            </div>
 
-            <button onclick="showPage('customers')">
-                Customers
-            </button>
+            <div class="card">
+                <h3>Low Stock</h3>
+                <p>0</p>
+            </div>
 
-            <button onclick="showPage('reports')">
-                Reports
-            </button>
+        </div>
+    </main>
 
-        </nav>
-
-        <!-- RIGHT SIDE CONTENT -->
-        <main class="content">
-
-            <div id="pageContent"></div>
-
-        </main>
-
-    </div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
