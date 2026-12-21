@@ -100,7 +100,16 @@ def home():
 @app.get("/products-page")
 def products_page():
 
-    return FileResponse(FRONTEND_DIR / "product.html")
+    return FileResponse(FRONTEND_DIR / "products.html")
+
+
+@app.get("/test-products")
+def test_products():
+    return {
+        "message": "Products route is working",
+        "frontend_path": str(FRONTEND_DIR),
+        "file_exists": (FRONTEND_DIR / "products.html").exists()
+    }
 
 
 # --------------------------------
