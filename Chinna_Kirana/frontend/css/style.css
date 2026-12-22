@@ -1,0 +1,309 @@
+
+/* --------------------------------
+   GLOBAL STYLES
+-------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+
+/* --------------------------------
+   HEADER
+-------------------------------- */
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+
+/* --------------------------------
+   NAVIGATION
+-------------------------------- */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #1e293b;
+    padding: 12px 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #2563eb;
+}
+
+
+/* --------------------------------
+   MAIN CONTENT
+-------------------------------- */
+
+main {
+    padding: 30px;
+}
+
+main h2 {
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+
+/* --------------------------------
+   DASHBOARD CARDS
+-------------------------------- */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid #2563eb;
+}
+
+.card h3 {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #172554;
+}
+
+
+/* --------------------------------
+   TABLE
+-------------------------------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #e2e8f0;
+    color: #172554;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+
+/* --------------------------------
+   RESPONSIVE DESIGN
+-------------------------------- */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card p {
+        font-size: 24px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 400px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------
+   FORM STYLING
+-------------------------------- */
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.form-grid div {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+}
+
+
+/* --------------------------------
+   BUTTONS
+-------------------------------- */
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+
+/* --------------------------------
+   PRODUCT SEARCH
+-------------------------------- */
+
+#searchProduct {
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+
+/* --------------------------------
+   TABLE RESPONSIVENESS
+-------------------------------- */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+}
+
+.table-container table {
+    min-width: 900px;
+}
+
+
+/* --------------------------------
+   RESPONSIVE FORM
+-------------------------------- */
+
+@media (max-width: 900px) {
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}
+

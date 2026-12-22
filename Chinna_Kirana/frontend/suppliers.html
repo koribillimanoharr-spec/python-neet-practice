@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Management - Chinna Kirana ERP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Chinna Kirana ERP</h1>
+    <p>Supplier Management</p>
+</header>
+
+<nav>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="customers.html">Customers</a>
+    <a href="suppliers.html">Suppliers</a>
+    <a href="sales.html">Sales</a>
+    <a href="purchases.html">Purchases</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="reports.html">Reports</a>
+</nav>
+
+<main>
+
+    <h2>Add New Supplier</h2>
+
+    <form id="supplierForm">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Supplier Name</label>
+                <input type="text" id="supplierName" required>
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="text" id="supplierPhone">
+            </div>
+
+            <div>
+                <label>GST Number</label>
+                <input type="text" id="supplierGST">
+            </div>
+
+            <div>
+                <label>Opening Balance (₹)</label>
+                <input type="number" id="openingBalance" value="0" step="0.01">
+            </div>
+
+        </div>
+
+        <label>Address</label>
+        <textarea id="supplierAddress" rows="3"></textarea>
+
+        <button type="submit">Add Supplier</button>
+
+        <p id="supplierMessage"></p>
+
+    </form>
+
+    <hr>
+
+    <h2>Supplier List</h2>
+
+    <input
+        type="text"
+        id="searchSupplier"
+        placeholder="Search supplier by name or phone..."
+    >
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>GST Number</th>
+                    <th>Opening Balance</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="supplierTable"></tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+<script src="js/suppliers.js"></script>
+
+</body>
+</html>

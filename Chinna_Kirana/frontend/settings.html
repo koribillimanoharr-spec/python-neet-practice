@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Settings - Chinna Kirana ERP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Chinna Kirana ERP</h1>
+    <p>Shop Settings</p>
+</header>
+
+<nav>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="customers.html">Customers</a>
+    <a href="suppliers.html">Suppliers</a>
+    <a href="sales.html">Sales</a>
+    <a href="purchases.html">Purchases</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="reports.html">Reports</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
+<main>
+
+    <h2>Business Information</h2>
+
+    <form id="settingsForm">
+
+        <div class="form-grid">
+
+            <div>
+                <label>Shop Name</label>
+                <input type="text" id="shopName" placeholder="Enter shop name" required>
+            </div>
+
+            <div>
+                <label>Owner Name</label>
+                <input type="text" id="ownerName" placeholder="Enter owner name">
+            </div>
+
+            <div>
+                <label>Phone Number</label>
+                <input type="tel" id="shopPhone" placeholder="Enter phone number">
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input type="email" id="shopEmail" placeholder="Enter email">
+            </div>
+
+            <div>
+                <label>GST Number</label>
+                <input type="text" id="gstNumber" placeholder="Enter GST number">
+            </div>
+
+            <div>
+                <label>State</label>
+                <input type="text" id="shopState" value="Andhra Pradesh">
+            </div>
+
+        </div>
+
+        <label>Shop Address</label>
+        <textarea id="shopAddress" rows="3" placeholder="Enter complete shop address"></textarea>
+
+        <hr>
+
+        <h2>Invoice Settings</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Invoice Prefix</label>
+                <input type="text" id="invoicePrefix" value="CK">
+            </div>
+
+            <div>
+                <label>Default GST Percentage</label>
+                <input type="number" id="defaultGST" min="0" max="100" step="0.01" value="0">
+            </div>
+
+        </div>
+
+        <button type="submit">Save Settings</button>
+
+        <p id="settingsMessage"></p>
+
+    </form>
+
+</main>
+
+<script src="js/settings.js"></script>
+
+</body>
+</html>

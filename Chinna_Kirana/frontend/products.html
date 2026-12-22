@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products - Chinna Kirana ERP</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Chinna Kirana ERP</h1>
+        <p>Product Management</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="purchases.html">Purchases</a>
+        <a href="customers.html">Customers</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <main>
+
+        <h2>Add New Product</h2>
+
+        <form id="productForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Product Name</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div>
+                    <label>Barcode</label>
+                    <input type="text" id="barcode">
+                </div>
+
+                <div>
+                    <label>Company / Brand</label>
+                    <input type="text" id="company">
+                </div>
+
+                <div>
+                    <label>Category</label>
+                    <select id="category_id">
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Unit</label>
+                    <select id="unit" required>
+                        <option value="pcs">Pieces</option>
+                        <option value="kg">Kilogram</option>
+                        <option value="gram">Gram</option>
+                        <option value="litre">Litre</option>
+                        <option value="ml">Millilitre</option>
+                        <option value="packet">Packet</option>
+                        <option value="box">Box</option>
+                        <option value="dozen">Dozen</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Purchase Price (₹)</label>
+                    <input type="number" id="purchase_price" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label>Retail Price (₹)</label>
+                    <input type="number" id="retail_price" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label>Wholesale Price (₹)</label>
+                    <input type="number" id="wholesale_price" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label>GST (%)</label>
+                    <input type="number" id="gst_percent" min="0" step="0.01" value="0">
+                </div>
+
+                <div>
+                    <label>Opening Stock</label>
+                    <input type="number" id="stock" min="0" step="0.01" value="0">
+                </div>
+
+                <div>
+                    <label>Low Stock Alert Limit</label>
+                    <input type="number" id="low_stock_limit" min="0" step="0.01" value="5">
+                </div>
+
+            </div>
+
+            <button type="submit">Save Product</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <hr>
+
+        <h2>Product List</h2>
+
+        <input
+            type="text"
+            id="searchProduct"
+            placeholder="Search product by name..."
+        >
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Company</th>
+                        <th>Purchase Price</th>
+                        <th>Retail Price</th>
+                        <th>Wholesale Price</th>
+                        <th>Stock</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTable">
+                    <tr>
+                        <td colspan="8">Loading products...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="js/products.js"></script>
+
+</body>
+</html>
+    

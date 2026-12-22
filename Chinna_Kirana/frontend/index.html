@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chinna Kirana ERP</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Chinna Kirana ERP</h1>
+        <p>Wholesale & Retail Management System</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="purchases.html">Purchases</a>
+        <a href="customers.html">Customers</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+    <main>
+
+        <h2>Dashboard</h2>
+
+        <section class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Products</h3>
+                <p id="productCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Customers</h3>
+                <p id="customerCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Suppliers</h3>
+                <p id="supplierCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Sales Invoices</h3>
+                <p id="salesCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Purchase Invoices</h3>
+                <p id="purchaseCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Low Stock Products</h3>
+                <p id="lowStockCount">0</p>
+            </div>
+
+        </section>
+
+        <h2>Low Stock Alerts</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Current Stock</th>
+                    <th>Minimum Stock</th>
+                </tr>
+            </thead>
+
+            <tbody id="lowStockTable">
+                <tr>
+                    <td colspan="3">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
